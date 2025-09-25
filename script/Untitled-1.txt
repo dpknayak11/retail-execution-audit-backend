@@ -1,0 +1,18 @@
+web/
+  package.json
+  src/
+    index.js
+    App.js
+    api.js
+    pages/
+      LoginPage.js
+      Dashboard.js
+      TemplateWizard.js
+      TemplateView.js
+    components/
+      TemplateForm.js
+      PrivateRoute.js
+    hook/
+      userAuth.js
+    tests/
+      TemplateWizard.test.js

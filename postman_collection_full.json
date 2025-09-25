@@ -1,0 +1,105 @@
+{
+  "info": {
+    "_postman_id": "retail-audit-api-full-collection",
+    "name": "Retail Audit API - Full",
+    "description": "Comprehensive collection of the backend APIs (auth, templates, audit). Example payloads match current controllers.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth / Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","register"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth / Login",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}" },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","login"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Templates / Create",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meta\": { \"name\": \"Store Audit Template\", \"description\": \"Template for store audits\", \"category\": \"store\" },\n  \"sections\": [\n    { \"id\": \"section-1\", \"title\": \"Store Exterior\", \"description\": \"\" },\n    { \"id\": \"section-2\", \"title\": \"Store Interior\", \"description\": \"\" }\n  ],\n  \"questions\": [\n    { \"id\": \"q-s1-1\", \"sectionId\": \"section-1\", \"type\": \"boolean\", \"text\": \"Is the parking area clean?\", \"required\": true },\n    { \"id\": \"q-s1-2\", \"sectionId\": \"section-1\", \"type\": \"boolean\", \"text\": \"Are exterior lights working?\", \"required\": true },\n    { \"id\": \"q-s2-1\", \"sectionId\": \"section-2\", \"type\": \"boolean\", \"text\": \"Is the floor clean?\", \"required\": true },\n    { \"id\": \"q-s2-2\", \"sectionId\": \"section-2\", \"type\": \"boolean\", \"text\": \"Are shelves organized?\", \"required\": false }\n  ],\n  \"scoring\": {\n    \"enabled\": true,\n    \"weights\": [\n      { \"id\": \"section-1\", \"type\": \"section\", \"weight\": 50 },\n      { \"id\": \"section-2\", \"type\": \"section\", \"weight\": 50 }\n    ],\n    \"threshold\": 75\n  },\n  \"criticalQuestions\": [\"q-s1-2\"]\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/templates", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","templates"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Templates / List",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "url": { "raw": "http://localhost:5000/api/templates", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","templates"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Templates / Save Draft",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meta\": { \"name\": \"Store Audit Template (Draft)\", \"description\": \"Draft template\" },\n  \"sections\": [\n    { \"id\": \"section-1\", \"title\": \"Store Exterior\" }\n  ],\n  \"questions\": [\n    { \"id\": \"q-s1-1\", \"sectionId\": \"section-1\", \"type\": \"boolean\", \"text\": \"Is the parking area clean?\" }\n  ],\n  \"scoring\": {\n    \"enabled\": true,\n    \"weights\": [\n      { \"id\": \"section-1\", \"type\": \"section\", \"weight\": 100 }\n    ],\n    \"threshold\": 70\n  },\n  \"criticalQuestions\": [\"q-s1-1\"]\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/templates/{{templateId}}/save-draft", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","templates","{{templateId}}","save-draft"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Templates / Publish",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "url": { "raw": "http://localhost:5000/api/templates/{{templateId}}/publish", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","templates","{{templateId}}","publish"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Audit / Submit",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"response\": {\n    \"q-s1-1\": true,\n    \"q-s1-2\": true,\n    \"q-s2-1\": false,\n    \"q-s2-2\": true\n  },\n  \"clientAuditId\": \"device-1234-20250925-1\",\n  \"meta\": { \"inspector\": \"Alice\", \"location\": \"Store 123\", \"device\": \"android-10\" }\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/audit/submit", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","audit","submit"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Audit / List My Audits",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+        "url": { "raw": "http://localhost:5000/api/audit", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","audit"] }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "jwt", "value": "" },
+    { "key": "templateId", "value": "" }
+  ]
+}

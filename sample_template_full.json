@@ -1,0 +1,99 @@
+{
+  "title": "Store Audit - Full Example",
+  "meta": {
+    "name": "Store Opening Audit v1",
+    "description": "Comprehensive store audit template for daily opening checks",
+    "category": "store-operations"
+  },
+  "sections": [
+    {
+      "id": "s-exterior",
+      "title": "Exterior",
+      "description": "Parking, signage and exterior lights"
+    },
+    {
+      "id": "s-interior",
+      "title": "Interior",
+      "description": "Sales floor, shelves, aisles"
+    },
+    {
+      "id": "s-safety",
+      "title": "Safety & Compliance",
+      "description": "Fire exits, PPE, cleanliness"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ex-01",
+      "sectionId": "s-exterior",
+      "type": "boolean",
+      "text": "Is the parking area clean?",
+      "required": true
+    },
+    {
+      "id": "q-ex-02",
+      "sectionId": "s-exterior",
+      "type": "boolean",
+      "text": "Are exterior lights working?",
+      "required": true
+    },
+    {
+      "id": "q-int-01",
+      "sectionId": "s-interior",
+      "type": "boolean",
+      "text": "Is the sales floor free of hazards?",
+      "required": true
+    },
+    {
+      "id": "q-int-02",
+      "sectionId": "s-interior",
+      "type": "multi",
+      "text": "Shelves organized status",
+      "required": false,
+      "options": ["Well organized","Some disorganization","Poorly organized"]
+    },
+    {
+      "id": "q-sf-01",
+      "sectionId": "s-safety",
+      "type": "boolean",
+      "text": "Are all fire exits unobstructed?",
+      "required": true
+    },
+    {
+      "id": "q-sf-02",
+      "sectionId": "s-safety",
+      "type": "number",
+      "text": "Number of staff wearing required PPE",
+      "required": false,
+      "meta": { "min": 0 }
+    }
+  ],
+  "logic": [
+    {
+      "whenQuestionId": "q-int-02",
+      "operator": "equals",
+      "value": "Poorly organized",
+      "action": {
+        "type": "show",
+        "targetSections": ["s-safety"],
+        "targetQuestions": []
+      }
+    }
+  ],
+  "scoring": {
+    "enabled": true,
+    "mode": "section",
+    "weights": [
+      { "id": "s-exterior", "type": "section", "weight": 30 },
+      { "id": "s-interior", "type": "section", "weight": 50 },
+      { "id": "s-safety", "type": "section", "weight": 20 }
+    ],
+    "threshold": 80
+  },
+  "criticalQuestions": ["q-ex-02","q-sf-01"],
+  "exportedAt": "2025-09-25T08:00:00.000Z",
+  "body": {
+    "notes": "Raw body retained for backwards compatibility. The canonical structure uses sections/questions arrays at top-level.",
+    "version": "v1"
+  }
+}
